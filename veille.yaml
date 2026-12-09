@@ -148,3 +148,8 @@ themes:
       - name: Raspberry Pi News
         type: rss
         url: https://www.raspberrypi.com/news/feed/
+      # site français 
+      - name: Raspberry Pi Tips
+        type: rss
+        url: https://raspberrytips.fr/feed
+
