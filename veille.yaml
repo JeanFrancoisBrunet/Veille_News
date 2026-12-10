@@ -20,6 +20,15 @@
 #  Options facultatives par source : require_keyword: true (ignore les articles sans mot-clé du thème)
 #  Tester les sources :  python3 veille.py --check
 #  Discord n'est pas une source : un bot ne lit que les serveurs où il a été invité.
+# 
+#  Pour vérifier la syntaxe du fichier : veille.yaml
+#       cd ~/Projects/Groq_agent/Veille
+#       python3 -c "import yaml; yaml.safe_load(open('veille.yaml')); print('YAML ok')"
+#  Pour vérifier la bonne lecture des sources : par exemple pour raspberry_pi
+#       python3 veille.py --check --theme raspberry_pi
+#  Pour vérifier le comportement sans rien envoyer : toujours avec l'exemple de raspberry_pi
+#       python3 veille.py --dry-run --theme raspberry_pi
+# 
 # =============================================================================
 
 global:
@@ -128,7 +137,7 @@ themes:
         type: rss
         url: https://huggingface.co/blog/feed.xml
         require_keyword: true
-      # Ajout forum : le flux RSS est « /latest.rss », pas de page d'accueil)
+      # Ajout forum : le flux RSS est « /latest.rss », pas de page d'accueil
       - name: Hugging Face forum
         type: rss
         url: https://discuss.huggingface.co/latest.rss
